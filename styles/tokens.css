@@ -1,0 +1,201 @@
+/* ==========================================================================
+   ResearchSlide v5.1 — Anthropic Claude Palette × iOS 26 Liquid Glass
+   - Calm, restrained Anthropic Claude warm parchment / deep charcoal palette
+   - Single warm terracotta-clay accent (#C15F3C light / #E07D5A dark)
+   - Preserves authentic iOS 26 Liquid Glass bevel refraction, specular rims,
+     cursor glint, concentric geometry, and fluid spring micro-interactions
+   - Clean, wave-free static studio canvas for effortless academic clarity
+   ========================================================================== */
+
+:root {
+  /* Anthropic Claude Warm Parchment & Linen Canvas */
+  --canvas: #FAF9F5;
+  --canvas-2: #F2EFE9;
+  --backdrop: #E7E3DA;
+
+  /* Warm Charcoal Ink Scale */
+  --ink: #141413;
+  --ink-2: #4A4945;
+  --ink-3: #7A7770;
+  --ink-ghost: #CFCAC0;
+
+  /* Precision Warm Hairlines */
+  --rule: rgba(20, 20, 19, 0.105);
+  --rule-faint: rgba(20, 20, 19, 0.055);
+  --rule-bold: rgba(20, 20, 19, 0.24);
+
+  /* Single Signature Anthropic Terracotta / Clay Accent */
+  --signal: #C15F3C;
+  --signal-bright: #D97757;
+  --signal-rgb: 193, 95, 60;
+  --ink-rgb: 20, 20, 19;
+
+  /* ========================================================================
+     iOS 26 Liquid Glass Surface System (Light — Warm Quartz Crystal)
+     Neutral translucent crystal with crisp specular bevels & zero neon tint
+     ======================================================================== */
+  --glass-bg: linear-gradient(
+    152deg,
+    rgba(255, 255, 255, 0.72) 0%,
+    rgba(255, 255, 255, 0.36) 48%,
+    rgba(247, 243, 236, 0.56) 100%
+  );
+  --glass-bg-strong: linear-gradient(
+    152deg,
+    rgba(255, 255, 255, 0.86) 0%,
+    rgba(255, 255, 255, 0.56) 52%,
+    rgba(248, 245, 239, 0.76) 100%
+  );
+  --glass-track: rgba(20, 20, 19, 0.048);
+  --glass-border: rgba(255, 255, 255, 0.82);
+
+  /* Dual-diagonal specular glass bevel (135° pure white + 315° warm quartz) */
+  --glass-rim-grad: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.98) 0%,
+    rgba(255, 255, 255, 0.52) 20%,
+    rgba(216, 207, 194, 0.42) 44%,
+    rgba(255, 255, 255, 0.18) 60%,
+    rgba(217, 119, 87, 0.22) 82%,
+    rgba(255, 255, 255, 0.94) 100%
+  );
+
+  /* Soft curved upper glass dome gloss */
+  --glass-dome: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.56) 0%,
+    rgba(255, 255, 255, 0.12) 28%,
+    rgba(255, 255, 255, 0) 56%
+  );
+
+  /* Multi-layer convex glass cushion + calm neutral studio shadow */
+  --glass-shadow:
+    inset 0 1.5px 1px rgba(255, 255, 255, 0.96),
+    inset 1px 0 1px rgba(255, 255, 255, 0.62),
+    inset 0 -1.5px 2px rgba(20, 20, 19, 0.055),
+    inset 0 0 20px rgba(255, 255, 255, 0.30),
+    0 14px 36px rgba(20, 20, 19, 0.065),
+    0 3px 10px rgba(20, 20, 19, 0.038),
+    0 0 0 0.5px rgba(20, 20, 19, 0.075);
+
+  --glass-pill-shadow:
+    inset 0 1.5px 1px rgba(255, 255, 255, 0.98),
+    inset 0 -1.5px 1.5px rgba(20, 20, 19, 0.06),
+    inset 0 0 12px rgba(255, 255, 255, 0.35),
+    0 6px 18px rgba(20, 20, 19, 0.075),
+    0 2px 5px rgba(20, 20, 19, 0.045),
+    0 0 0 0.5px rgba(20, 20, 19, 0.075);
+
+  --glass-blur: blur(20px) saturate(165%) brightness(1.02);
+  --glass-blur-pill: blur(16px) saturate(170%) brightness(1.03);
+  --glass-glint: rgba(255, 255, 255, 0.72);
+
+  /* Concentric Apple Corner Radii System */
+  --r-stage: 20px;
+  --r-panel: 24px;
+  --r-card: 20px;
+  --r-inner: 13px;
+  --r-pill: 999px;
+
+  /* Apple / Claude Clean Editorial Typography Stacks */
+  --font-display: -apple-system, BlinkMacSystemFont, "SF Pro Display", "PingFang SC", "Helvetica Neue", sans-serif;
+  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Helvetica Neue", sans-serif;
+  --font-serif: "New York", "Iowan Old Style", Georgia, serif;
+  --font-mono: "SF Mono", "JetBrainsMono NF", "JetBrainsMono Nerd Font", Menlo, monospace;
+
+  /* 16:9 Stage Reference Geometry */
+  --slide-w: 1440px;
+  --slide-h: 810px;
+  --mx-left: 66px;
+  --mx-right: 98px;
+  --my-top: 38px;
+  --my-bot: 38px;
+
+  /* Apple Fluid Spring Motion Physics */
+  --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-spring: cubic-bezier(0.22, 1.24, 0.36, 1);
+  --ease-press: cubic-bezier(0.23, 1, 0.32, 1);
+  --dur-press: 110ms;
+  --dur-ui: 260ms;
+  --dur-slide: 520ms;
+
+  --focus-ring: 0 0 0 2px var(--canvas), 0 0 0 4px var(--signal);
+}
+
+/* ==========================================================================
+   Dark Mode — Anthropic Claude Warm Charcoal & Smoked Quartz Glass ('T' key)
+   ========================================================================== */
+[data-theme="dark"] {
+  --canvas: #171715;
+  --canvas-2: #21201D;
+  --backdrop: #0E0E0D;
+
+  --ink: #F4F2EC;
+  --ink-2: #BDB9B0;
+  --ink-3: #8C887F;
+  --ink-ghost: #3F3E3A;
+
+  --rule: rgba(244, 242, 236, 0.12);
+  --rule-faint: rgba(244, 242, 236, 0.06);
+  --rule-bold: rgba(244, 242, 236, 0.26);
+
+  /* Luminous Claude Warm Clay on Charcoal */
+  --signal: #E07D5A;
+  --signal-bright: #EC9A7C;
+  --signal-rgb: 224, 125, 90;
+  --ink-rgb: 244, 242, 236;
+
+  /* Smoked Warm Charcoal Liquid Glass */
+  --glass-bg: linear-gradient(
+    152deg,
+    rgba(46, 45, 42, 0.62) 0%,
+    rgba(30, 29, 27, 0.46) 48%,
+    rgba(40, 39, 36, 0.56) 100%
+  );
+  --glass-bg-strong: linear-gradient(
+    152deg,
+    rgba(56, 55, 51, 0.74) 0%,
+    rgba(36, 35, 32, 0.58) 50%,
+    rgba(48, 47, 43, 0.68) 100%
+  );
+  --glass-track: rgba(255, 255, 255, 0.075);
+  --glass-border: rgba(255, 255, 255, 0.20);
+
+  --glass-rim-grad: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.46) 0%,
+    rgba(255, 255, 255, 0.14) 20%,
+    rgba(224, 125, 90, 0.20) 44%,
+    rgba(255, 255, 255, 0.06) 60%,
+    rgba(236, 154, 124, 0.24) 82%,
+    rgba(255, 255, 255, 0.36) 100%
+  );
+
+  --glass-dome: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.13) 0%,
+    rgba(255, 255, 255, 0.03) 28%,
+    rgba(255, 255, 255, 0) 56%
+  );
+
+  --glass-shadow:
+    inset 0 1.5px 1px rgba(255, 255, 255, 0.24),
+    inset 1px 0 1px rgba(255, 255, 255, 0.12),
+    inset 0 -1.5px 2px rgba(0, 0, 0, 0.36),
+    inset 0 0 20px rgba(255, 255, 255, 0.04),
+    0 20px 48px rgba(0, 0, 0, 0.50),
+    0 4px 12px rgba(0, 0, 0, 0.34),
+    0 0 0 0.5px rgba(255, 255, 255, 0.10);
+
+  --glass-pill-shadow:
+    inset 0 1.5px 1px rgba(255, 255, 255, 0.30),
+    inset 0 -1.5px 2px rgba(0, 0, 0, 0.34),
+    inset 0 0 12px rgba(255, 255, 255, 0.05),
+    0 10px 24px rgba(0, 0, 0, 0.44),
+    0 2px 6px rgba(0, 0, 0, 0.30),
+    0 0 0 0.5px rgba(255, 255, 255, 0.12);
+
+  --glass-blur: blur(22px) saturate(165%) brightness(1.06);
+  --glass-blur-pill: blur(18px) saturate(170%) brightness(1.08);
+  --glass-glint: rgba(255, 245, 238, 0.18);
+}
