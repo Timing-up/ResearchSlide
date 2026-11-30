@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Attention Is All You Need — 文献精读汇报 · ResearchSlide</title>
+  <link rel="stylesheet" href="./vendor/katex/katex.min.css" />
+  <link rel="stylesheet" href="./styles/tokens.css?v=7" />
+  <link rel="stylesheet" href="./styles/deck.css?v=7" />
+  <link rel="stylesheet" href="./styles/slides.css?v=7" />
+  <script src="./vendor/katex/katex.min.js"></script>
+</head>
+<body>
+  <div id="deck-live" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- Real iOS 26 Liquid Glass Optical Bevel Refraction Filters (Snell normal maps injected via JS) -->
+  <svg width="0" height="0" style="position:absolute; pointer-events:none;" aria-hidden="true">
+    <defs>
+      <filter id="ios-panel-refract" x="0%" y="0%" width="100%" height="100%" color-interpolation-filters="sRGB">
+        <feImage id="ios-panel-lens-map" x="0" y="0" width="100%" height="100%" preserveAspectRatio="none" result="panelMap" />
+        <feDisplacementMap in="SourceGraphic" in2="panelMap" scale="22" xChannelSelector="R" yChannelSelector="G" />
+      </filter>
+      <filter id="ios-pill-refract" x="0%" y="0%" width="100%" height="100%" color-interpolation-filters="sRGB">
+        <feImage id="ios-pill-lens-map" x="0" y="0" width="100%" height="100%" preserveAspectRatio="none" result="pillMap" />
+        <feDisplacementMap in="SourceGraphic" in2="pillMap" scale="16" xChannelSelector="R" yChannelSelector="G" />
+      </filter>
+      <filter id="ios-loupe-refract" x="0%" y="0%" width="100%" height="100%" color-interpolation-filters="sRGB">
+        <feImage id="ios-loupe-lens-map" x="0" y="0" width="100%" height="100%" preserveAspectRatio="none" result="loupeMap" />
+        <feDisplacementMap in="SourceGraphic" in2="loupeMap" scale="14" xChannelSelector="R" yChannelSelector="G" />
+      </filter>
+    </defs>
+  </svg>
+
+  <main class="deck-viewport" aria-label="学术文献汇报演示舞台">
+    <div id="stage-wrap" class="deck-stage-wrap">
+      <div class="deck-stage" role="region" aria-label="幻灯片内容区">
+
+        <!-- ================================================================
+             SLIDE 01 — COVER · LITERATURE READING SEMINAR
+             ================================================================ -->
+        <section class="slide slide-cover" data-slide="1" aria-label="封面：Attention Is All You Need 文献精读汇报">
+          <canvas id="viz-cover-canvas" class="cover-canvas-bg" aria-hidden="true"></canvas>
+
+          <div class="cover-foreground">
+            <header class="cover-top" data-reveal="1">
+              <span>Paper Reading Seminar · NeurIPS 2017 · arXiv:1706.03762</span>
+              <span>文献精读汇报模板 · 管中窥豹</span>
+            </header>
+
+            <div class="cover-center">
+              <div class="liquid-glass cover-badge" data-reveal="1">Literature Seminar · 序列建模文献精读</div>
+              <h1 class="cover-h1" data-reveal="2">
+                <em>Attention</em><br />Is All You<br />Need
+              </h1>
+              <div class="cover-subline" data-reveal="3">
+                Vaswani, Shazeer, Parmar, Uszkoreit, Jones, Gomez, Kaiser, Polosukhin (2017)<br />
+                从「研究背景 → 核心方法 → 好 Taste 拆解 → 方法论总结 → 方向思考」重读经典
+              </div>
+            </div>
+
+            <nav class="cover-chapters" aria-label="章节导航" data-reveal="4">
+              <button type="button" class="liquid-glass chapter-glass" data-jump-slide="1">
+                <span class="chapter-num">01 — 02 · 背景</span>
+                <span class="chapter-name">研究背景与核心痛点</span>
+              </button>
+              <button type="button" class="liquid-glass chapter-glass" data-jump-slide="3">
+                <span class="chapter-num">03 — 06 · 方法</span>
+                <span class="chapter-name">机制原语与实验验证</span>
+              </button>
+              <button type="button" class="liquid-glass chapter-glass" data-jump-slide="8">
+                <span class="chapter-num">08 · TASTE</span>
+                <span class="chapter-name">好 Taste 的深度探索</span>
+              </button>
+              <button type="button" class="liquid-glass chapter-glass" data-jump-slide="9">
+                <span class="chapter-num">09 — 11 · 思考</span>
+                <span class="chapter-name">方法沉淀与延伸方向</span>
+              </button>
+            </nav>
+          </div>
+        </section>
+
+        <!-- ================================================================
+             SLIDE 02 — ACT I · RESEARCH BACKGROUND (2014–2017 LANDSCAPE)
+             ================================================================ -->
+        <section class="slide" data-slide="2" aria-label="文献研究背景：2017年前的序列建模困局">
+          <header class="folio">
+            <div class="folio-left"><span class="folio-idx">01</span><span>Research Background · 文献研究背景</span></div>
+            <div class="folio-right">2014–2017 Sequence Modeling Trilemma</div>
+          </header>
+
+          <div class="head-row" style="margin-bottom:14px;" data-reveal="1">
+            <h2 class="slide-h">研究背景：2017 年前的<em>三难困局</em></h2>
+            <div id="bg-era-tabs" class="lg-seg" role="group" aria-label="切换技术演进阶段"></div>
+          </div>
+
+          <div class="stage-body" data-reveal="2">
+            <div class="bg-grid">
+              <div class="full-canvas-host">
+                <canvas id="viz-bg-canvas" aria-label="2014至2017序列建模范式演进与四维权衡雷达图"></canvas>
+              </div>
+              <aside id="bg-context-panel" class="liquid-glass bg-context-panel"></aside>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================================================================
+             SLIDE 03 — ACT I · CORE BOTTLENECK (RNN DECAY vs GLOBAL FIELD)
+             ================================================================ -->
+        <section class="slide" data-slide="3" aria-label="核心痛点实证：串行衰减与全局直连">
+          <header class="folio">
+            <div class="folio-left"><span class="folio-idx">02</span><span>Core Problem · 核心痛点可视化</span></div>
+            <div class="folio-right">Vaswani et al., 2017 · Sec. 1–2</div>
+          </header>
+
+          <div class="head-row" data-reveal="1">
+            <h2 class="slide-h">痛点实证：<em>O(n)</em> 串行衰减 vs. <em>O(1)</em> 全局直连</h2>
+            <div style="display:flex; align-items:center; gap:12px;">
+              <span id="bneck-clock" class="apple-chip tabular">时间步 t = 6 / 6</span>
+              <button type="button" id="btn-bneck-toggle" class="lg-btn is-active">❚❚ 暂停</button>
+              <button type="button" id="btn-bneck-step" class="lg-btn">单步 +1</button>
+            </div>
+          </div>
+
+          <div class="stage-body" data-reveal="2">
+            <div class="full-canvas-host">
+              <canvas id="viz-bottleneck-canvas" aria-label="RNN 顺序衰减与自注意力并行直连实时动画"></canvas>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================================================================
+             SLIDE 04 — ACT II · ARCHITECTURE SIGNAL FLOW
+             ================================================================ -->
+        <section class="slide" data-slide="4" aria-label="核心方法：Transformer 编解码器动态信号流">
+          <header class="folio">
+            <div class="folio-left"><span class="folio-idx">03</span><span>Methodology I · 整体架构</span></div>
+            <div class="folio-right">Section 3.1 · N = 6 · d_model = 512 · h = 8</div>
+          </header>
+
+          <div class="head-row" data-reveal="1">
+            <h2 class="slide-h">核心方法：<em>极简同构</em>编解码器信号流</h2>
+            <span class="apple-chip">点击任意模块聚焦张量路径与公式</span>
+          </div>
+
+          <div class="stage-body" data-reveal="2">
+            <div class="arch-grid">
+              <div class="arch-live-stage">
+                <canvas id="viz-arch-canvas" aria-label="Transformer 动态信号流蓝图"></canvas>
+              </div>
+
+              <aside class="liquid-glass arch-glass-panel">
+                <div>
+                  <div class="mono-kicker" style="margin-bottom:8px;">模型规格 · Base vs. Big</div>
+                  <table class="spec-mini-table">
+                    <thead>
+                      <tr>
+                        <th>参数</th>
+                        <th>Base</th>
+                        <th>Big</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr><td>层数 <span data-tex="N"></span></td><td class="mono-val">6</td><td class="mono-val">6</td></tr>
+                      <tr><td>隐维 <span data-tex="d_{\mathrm{model}}/d_{\mathrm{ff}}"></span></td><td class="mono-val">512 / 2048</td><td class="mono-val">1024 / 4096</td></tr>
+                      <tr><td>头数 <span data-tex="h\ (d_k=64)"></span></td><td class="mono-val">8</td><td class="mono-val">16</td></tr>
+                      <tr><td>参数 / 训练</td><td class="mono-val">65M · 12h</td><td class="mono-val" style="color:var(--signal); font-weight:700;">213M · 3.5d</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+
+                <div class="arch-eq-box">
+                  <span id="arch-mod-side" class="mono-kicker" style="color:var(--signal);">Decoder · 子层 2</span>
+                  <strong id="arch-mod-title" style="font-size:20px; font-weight:700; letter-spacing:-0.02em;">Cross-Attention</strong>
+                  <div id="arch-mod-eq" class="eq-sm" style="padding-top:4px; overflow-x:auto;"></div>
+                </div>
+
+                <div id="arch-index-list" class="arch-index-list"></div>
+              </aside>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================================================================
+             SLIDE 05 — ACT II · SCALED DOT-PRODUCT ATTENTION
+             ================================================================ -->
+        <section class="slide" data-slide="5" aria-label="核心原语：缩放点积注意力">
+          <header class="folio">
+            <div class="folio-left"><span class="folio-idx">04</span><span>Methodology II · 缩放点积注意力</span></div>
+            <div class="folio-right">Section 3.2.1 · Equation (1)</div>
+          </header>
+
+          <div class="liquid-glass sdpa-glass-bar" data-reveal="1">
+            <div class="eq-lg" data-tex="\mathrm{Attention}(\textcolor{#0071E3}{Q},\, K,\, V) = \mathrm{softmax}\!\left(\frac{\textcolor{#0071E3}{Q}K^\top}{\sqrt{d_k}}\right)V"></div>
+
+            <div class="sdpa-controls">
+              <div class="lg-seg" role="group" aria-label="缩放开关">
+                <button type="button" id="btn-sdpa-scaled" class="lg-seg-btn is-active" aria-pressed="true">开启 ÷√d<sub>k</sub></button>
+                <button type="button" id="btn-sdpa-unscaled" class="lg-seg-btn" aria-pressed="false">关闭缩放</button>
+              </div>
+              <div style="display:flex; align-items:center; gap:12px; width:235px;">
+                <span id="sdpa-dk-readout" class="mono-val" style="font-size:14px; font-weight:600; min-width:82px; white-space:nowrap;">d_k = 64</span>
+                <input id="sdpa-dk-slider" class="hair-range" type="range" min="4" max="512" step="4" value="64" aria-label="键维度 dk" />
+              </div>
+            </div>
+          </div>
+
+          <div class="stage-body" data-reveal="2">
+            <div class="full-canvas-host">
+              <canvas id="viz-sdpa-canvas" aria-label="缩放因子对点积分布、Softmax切线与注意力矩阵影响的实时实验"></canvas>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================================================================
+             SLIDE 06 — ACT II · MULTI-HEAD SUBSPACE PRISM
+             ================================================================ -->
+        <section class="slide" data-slide="6" aria-label="表征分工：多头注意力三平面棱镜">
+          <header class="folio">
+            <div class="folio-left"><span class="folio-idx">05</span><span>Methodology III · 多头子空间</span></div>
+            <div class="folio-right">Section 3.2.2 · h = 8 · d_k = d_v = 64</div>
+          </header>
+
+          <div class="head-row" style="margin-bottom:10px;" data-reveal="1">
+            <h2 class="slide-h">表征分工：<em>8 × 64</em> 维多头子空间棱镜</h2>
+            <div id="mha-tabs" class="lg-seg" role="group" aria-label="多头视角切换"></div>
+          </div>
+
+          <div class="stage-body" data-reveal="2">
+            <div class="full-canvas-host">
+              <canvas id="viz-mha-canvas" aria-label="多头注意力三平面棱镜与动态流动弧线"></canvas>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================================================================
+             SLIDE 07 — ACT II · POSITIONAL ENCODING CLOCKS
+             ================================================================ -->
+        <section class="slide" data-slide="7" aria-label="序列秩序：正余弦位置编码与相位时钟">
+          <header class="folio">
+            <div class="folio-left"><span class="folio-idx">06</span><span>Methodology IV · 位置编码</span></div>
+            <div class="folio-right">Section 3.5 · Geometric Wavelengths [2π, 10000·2π]</div>
+          </header>
+
+          <div class="head-row" style="margin-bottom:12px;" data-reveal="1">
+            <h2 class="slide-h">序列秩序：<em>旋转不变</em>的多频相位时钟</h2>
+            <div style="display:flex; align-items:center; gap:16px;">
+              <div style="display:flex; align-items:center; gap:10px; width:190px;">
+                <span id="pe-pos-out" class="mono-val" style="font-size:13.5px; font-weight:600; min-width:86px; white-space:nowrap;">pos = 16.0</span>
+                <input id="pe-pos-slider" class="hair-range" type="range" min="0" max="50" step="1" value="16" aria-label="序列位置 pos" />
+              </div>
+              <div style="display:flex; align-items:center; gap:10px; width:170px;">
+                <span id="pe-dk-out" class="mono-val" style="font-size:13.5px; font-weight:700; color:var(--signal); min-width:66px; white-space:nowrap;">Δk = +8</span>
+                <input id="pe-dk-slider" class="hair-range" type="range" min="2" max="18" step="1" value="8" aria-label="相对偏移 Δk" />
+              </div>
+              <button type="button" id="btn-pe-play" class="lg-btn is-active">❚❚ 暂停</button>
+            </div>
+          </div>
+
+          <div class="liquid-glass pe-glass-bar" data-reveal="1">
+            <div class="eq-md" data-tex="\mathrm{PE}_{(\mathrm{pos},\,2i)} = \sin\!\left(\frac{\mathrm{pos}}{10000^{2i/d}}\right), \qquad \mathrm{PE}_{(\mathrm{pos},\,2i+1)} = \cos\!\left(\frac{\mathrm{pos}}{10000^{2i/d}}\right)"></div>
+            <div class="eq-md" data-tex="\textcolor{#0071E3}{\mathrm{PE}_{\mathrm{pos}+\Delta k} = R(\Delta k)\,\mathrm{PE}_{\mathrm{pos}}}"></div>
+          </div>
+
+          <div class="stage-body" data-reveal="2">
+            <div class="pe-split">
+              <div class="pe-left">
+                <div style="display:flex; justify-content:space-between; padding-bottom:8px; font-size:13px; color:var(--ink-2); font-family:var(--font-mono);">
+                  <span>↓ pos 0→63 · 高频 ω</span>
+                  <span>低频 ω · dim 0→63 →</span>
+                </div>
+                <div class="pe-left-canvas">
+                  <canvas id="pe-heat-canvas" aria-label="正余弦位置编码热力图"></canvas>
+                </div>
+              </div>
+
+              <div class="pe-right">
+                <div style="display:flex; justify-content:space-between; padding-bottom:8px; font-size:13px; color:var(--ink-2); font-family:var(--font-mono);">
+                  <span>单位圆相位时钟 (cos θ, sin θ)</span>
+                  <span style="color:var(--signal); font-weight:600;">刚性扇区 = R(Δk)</span>
+                </div>
+                <div class="pe-right-canvas">
+                  <canvas id="pe-clock-canvas" aria-label="六个频率通道的单位圆相位时钟"></canvas>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================================================================
+             SLIDE 08 — ACT III · EXPERIMENTAL EVIDENCE (WMT14 + WSJ)
+             ================================================================ -->
+        <section class="slide" data-slide="8" aria-label="实验验证：WMT14 帕累托突破与 WSJ 跨任务泛化">
+          <header class="folio">
+            <div class="folio-left"><span class="folio-idx">07</span><span>Experimental Evidence · 关键实验验证</span></div>
+            <div class="folio-right">Section 6 · Tables 2 &amp; 4 (WMT14 + WSJ Parsing)</div>
+          </header>
+
+          <div class="head-row" style="margin-bottom:14px;" data-reveal="1">
+            <h2 class="slide-h">实验证据：精度、算力与<em>跨任务泛化</em></h2>
+            <div class="lg-seg" role="group" aria-label="切换翻译语言对">
+              <button type="button" id="btn-wmt-de" class="lg-seg-btn is-active" aria-pressed="true">WMT14 英 → 德</button>
+              <button type="button" id="btn-wmt-fr" class="lg-seg-btn" aria-pressed="false">WMT14 英 → 法</button>
+            </div>
+          </div>
+
+          <div class="bench-metrics" data-reveal="2">
+            <div class="liquid-glass kpi-glass">
+              <div class="naked-metric-num is-signal">28.4</div>
+              <div class="naked-metric-cap">EN→DE BLEU · 超越集成 +2.04</div>
+            </div>
+            <div class="liquid-glass kpi-glass">
+              <div class="naked-metric-num is-signal">41.8</div>
+              <div class="naked-metric-cap">EN→FR BLEU · 单模型 SOTA</div>
+            </div>
+            <div class="liquid-glass kpi-glass">
+              <div class="naked-metric-num"><span data-tex="3.3 \times 10^{18}"></span></div>
+              <div class="naked-metric-cap">Base FLOPs · 仅 ConvS2S 1/23</div>
+            </div>
+            <div class="liquid-glass kpi-glass">
+              <div class="naked-metric-num">92.7 F1</div>
+              <div class="naked-metric-cap">WSJ 句法分析 · 零魔改跨任务</div>
+            </div>
+          </div>
+
+          <div class="stage-body" data-reveal="3">
+            <div class="bench-evidence-grid">
+              <div class="full-canvas-host">
+                <canvas id="viz-bench-canvas" aria-label="WMT14 BLEU 与训练 FLOPs 帕累托前沿"></canvas>
+              </div>
+              <aside class="liquid-glass wsj-compact-glass">
+                <div>
+                  <div class="mono-kicker" style="color:var(--signal);">Table 4 · 跨任务泛化证据</div>
+                  <div style="font-family:var(--font-display); font-size:20px; font-weight:700; letter-spacing:-0.02em; margin-top:4px;">
+                    WSJ 成分句法分析
+                  </div>
+                </div>
+                <div id="wsj-bars"></div>
+                <div style="font-size:13px; color:var(--ink-2); line-height:1.5;">
+                  仅 4 层即超越专用 RNNG，证明该架构并非“翻译特化”，而是通用序列建模原语。
+                </div>
+              </aside>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================================================================
+             SLIDE 09 — ACT IV · RESEARCH TASTE EXPLORATION (好 TASTE 的探索)
+             ================================================================ -->
+        <section class="slide" data-slide="9" aria-label="好 Taste 的探索：论文背后的四个研究品味">
+          <header class="folio">
+            <div class="folio-left"><span class="folio-idx">08</span><span>Research Taste · 好 Taste 的探索</span></div>
+            <div class="folio-right">Reading Between the Lines · Sections 4, 5, 6.2 &amp; Appendix</div>
+          </header>
+
+          <div class="head-row" style="margin-bottom:14px;" data-reveal="1">
+            <h2 class="slide-h">好 Taste 拆解：藏在方法背后的<em>研究品味</em></h2>
+            <div id="taste-tabs" class="lg-seg" role="group" aria-label="切换研究品味维度"></div>
+          </div>
+
+          <div class="stage-body" data-reveal="2">
+            <div class="taste-grid">
+              <div class="full-canvas-host">
+                <canvas id="viz-taste-canvas" aria-label="论文研究品味实时可视化证据"></canvas>
+              </div>
+              <aside id="taste-panel" class="liquid-glass taste-panel"></aside>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================================================================
+             SLIDE 10 — ACT V · METHODOLOGICAL TAKEAWAYS (学到的方法总结)
+             ================================================================ -->
+        <section class="slide" data-slide="10" aria-label="从这篇论文学到的可迁移方法论总结">
+          <header class="folio">
+            <div class="folio-left"><span class="folio-idx">09</span><span>Methodological Takeaways · 学到的方法总结</span></div>
+            <div class="folio-right">Transferable Research Principles for Our Own Work</div>
+          </header>
+
+          <div class="head-row" style="margin-bottom:14px;" data-reveal="1">
+            <h2 class="slide-h">方法论复盘：可迁移到自己课题的<em>四条范式</em></h2>
+            <span class="apple-chip">点击节点或卡片聚焦方法论闭环</span>
+          </div>
+
+          <div class="stage-body" data-reveal="2">
+            <div class="takeaways-grid">
+              <div class="full-canvas-host">
+                <canvas id="viz-takeaways-canvas" aria-label="可迁移科研方法论四步闭环图"></canvas>
+              </div>
+              <div id="takeaway-cards" class="takeaway-cards"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================================================================
+             SLIDE 11 — ACT VI · CRITICAL REFLECTIONS & FUTURE IDEAS (对方向的想法)
+             ================================================================ -->
+        <section class="slide" data-slide="11" aria-label="局限审视与我对这个方向的延伸想法">
+          <header class="folio">
+            <div class="folio-left"><span class="folio-idx">10</span><span>Reflections &amp; Future Ideas · 我对这个方向的想法</span></div>
+            <div class="folio-right">Critical Gaps → Actionable Follow-up Directions</div>
+          </header>
+
+          <div class="head-row" style="margin-bottom:14px;" data-reveal="1">
+            <h2 class="slide-h">批判与延伸：局限审视与<em>三个演进设想</em></h2>
+            <div id="ideas-tabs" class="lg-seg" role="group" aria-label="切换延伸研究方向"></div>
+          </div>
+
+          <div class="stage-body" data-reveal="2">
+            <div class="ideas-layout">
+              <div class="full-canvas-host">
+                <canvas id="viz-ideas-canvas" aria-label="从原论文瓶颈到未来研究方向的演进映射图"></canvas>
+              </div>
+              <div id="ideas-hypothesis-bar" class="liquid-glass ideas-hypothesis-bar"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================================================================
+             SLIDE 12 — CLOSING · 管中窥豹 & Q&A
+             ================================================================ -->
+        <section class="slide" data-slide="12" aria-label="管中窥豹：从一篇翻译论文看范式跃迁与讨论">
+          <header class="folio">
+            <div class="folio-left"><span class="folio-idx">11</span><span>Closing &amp; Outlook · 管中窥豹</span></div>
+            <div class="folio-right">From One Translation Paper to Universal Foundations</div>
+          </header>
+
+          <div class="head-row" style="margin-bottom:8px;" data-reveal="1">
+            <h2 class="slide-h">管中窥豹：从一篇翻译论文看<em>范式跃迁</em></h2>
+            <span class="apple-chip">NeurIPS 2017 → Foundation Era</span>
+          </div>
+
+          <div class="stage-body">
+            <div class="closing-flow" data-reveal="2">
+              <canvas id="viz-lineage-canvas" aria-label="Transformer 向当代基础模型演进谱系流"></canvas>
+            </div>
+
+            <div class="axioms-row" data-reveal="3">
+              <div class="liquid-glass axiom-glass">
+                <div class="axiom-num">01 · PROBLEM</div>
+                <h3 class="axiom-title">真问题胜过复杂技巧</h3>
+                <div class="axiom-sub">直击串行并行化死结，而非在小修小补里打转</div>
+              </div>
+              <div class="liquid-glass axiom-glass">
+                <div class="axiom-num">02 · TASTE</div>
+                <h3 class="axiom-title">极简同构与诚实验证</h3>
+                <div class="axiom-sub">敢做减法、立理论靶心、用消融与探针建立信任</div>
+              </div>
+              <div class="liquid-glass axiom-glass">
+                <div class="axiom-num">03 · HORIZON</div>
+                <h3 class="axiom-title">缺口即下一篇的起点</h3>
+                <div class="axiom-sub">O(n²) 墙、旋转几何与跨模态泛化持续打开新边界</div>
+              </div>
+            </div>
+
+            <div class="closing-end" data-reveal="4">
+              <span style="font-family:var(--font-display); font-weight:600; font-size:26px; letter-spacing:-0.025em; color:var(--ink);">Thank You · Questions &amp; Discussion</span>
+              <span class="mono-kicker">滚轮 / ↑↓ / 右侧玻璃导览条翻页 · G 总览 · N 备注 · T 主题 · ⌘P PDF</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================================================================
+             iOS 26 FLOATING VERTICAL GLASS NAVIGATION CAPSULE (悬浮液态玻璃导览岛)
+             ================================================================ -->
+        <nav class="nav-rail" aria-label="垂直液态玻璃导览条">
+          <div class="nav-rail-capsule">
+            <button type="button" id="rail-up" class="rail-arrow" title="上一页 (↑ / 滚轮向上)" aria-label="上一页">
+              <svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10l4-4 4 4"/></svg>
+            </button>
+            <div id="rail-ticks" class="rail-ticks"></div>
+            <button type="button" id="rail-down" class="rail-arrow" title="下一页 (↓ / 滚轮向下)" aria-label="下一页">
+              <svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg>
+            </button>
+          </div>
+          <div id="rail-counter" class="rail-counter">01/12</div>
+        </nav>
+
+      </div>
+    </div>
+  </main>
+
+  <!-- iOS 26 Control Center Floating Liquid Glass Utility Capsule -->
+  <nav class="deck-dock" aria-label="演示辅助工具">
+    <button type="button" id="btn-overview" class="dock-btn" aria-pressed="false" title="全片总览 (G)">
+      <svg viewBox="0 0 18 18" aria-hidden="true"><rect x="2.5" y="2.5" width="5" height="5" rx="1.4"/><rect x="10.5" y="2.5" width="5" height="5" rx="1.4"/><rect x="2.5" y="10.5" width="5" height="5" rx="1.4"/><rect x="10.5" y="10.5" width="5" height="5" rx="1.4"/></svg>
+      <span>总览</span>
+    </button>
+    <button type="button" id="btn-notes" class="dock-btn" aria-pressed="false" title="演讲者备注 (N)">
+      <svg viewBox="0 0 18 18" aria-hidden="true"><rect x="3" y="2.5" width="12" height="13" rx="2.4"/><path d="M6 6.5h6M6 9.5h6M6 12.5h3.8"/></svg>
+      <span>备注</span>
+    </button>
+    <button type="button" id="btn-theme" class="dock-btn" aria-pressed="false" title="切换浅色琉璃 / 暗色曜石主题 (T)" aria-label="切换主题">
+      <svg viewBox="0 0 18 18" aria-hidden="true"><path d="M13.8 11.2A5.8 5.8 0 0 1 6.8 4.2a5.8 5.8 0 1 0 7 7z"/></svg>
+    </button>
+    <button type="button" id="btn-fullscreen" class="dock-btn" title="全屏演示 (F)" aria-label="全屏演示">
+      <svg viewBox="0 0 18 18" aria-hidden="true"><path d="M3 6.5V3.8A.8.8 0 0 1 3.8 3H6.5M11.5 3h2.7a.8.8 0 0 1 .8.8v2.7M15 11.5v2.7a.8.8 0 0 1-.8.8h-2.7M6.5 15H3.8a.8.8 0 0 1-.8-.8v-2.7"/></svg>
+    </button>
+  </nav>
+
+  <!-- iOS 26 Liquid Glass Speaker Notes Drawer -->
+  <aside id="notes-drawer" class="notes-drawer" aria-label="演讲者备注">
+    <div class="notes-head">
+      <span id="notes-slide-tag">Slide 01</span>
+      <div style="display:flex; align-items:center; gap:10px;">
+        <span id="notes-clock" class="tabular">00:00</span>
+        <button type="button" id="btn-reset-timer" class="dock-btn" style="height:24px;">归零</button>
+        <button type="button" id="btn-close-notes" class="dock-btn" style="height:24px;" aria-label="关闭备注">✕</button>
+      </div>
+    </div>
+    <p id="notes-body" class="notes-body"></p>
+  </aside>
+
+  <!-- iOS 26 Liquid Glass Slide Overview Modal -->
+  <div id="overview-modal" class="overview-modal" role="dialog" aria-modal="true" aria-hidden="true" aria-label="幻灯片总览">
+    <div class="overview-bar">
+      <span style="font-family:var(--font-display); font-size:24px; font-weight:700; letter-spacing:-0.025em;">Attention Is All You Need — 文献精读汇报 (12 Slides)</span>
+      <button type="button" id="btn-close-overview" class="lg-btn">关闭 (Esc)</button>
+    </div>
+    <div id="overview-grid" class="overview-grid"></div>
+  </div>
+
+  <script type="module" src="./js/main.js?v=7"></script>
+</body>
+</html>

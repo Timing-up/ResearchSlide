@@ -23,3 +23,4 @@ Academic group-meeting presentations must NOT read like dry textbook manuals foc
 - **Headline formula**: `短模块定语：核心洞察（强调色高亮 2–5 字）` — one single crisp line, never wrapping to 2 lines.
 - **Visual-first rule**: Keep prose inside side glass panels to scannable micro-items (1–2 concise sentences per slot). If an explanation can be shown by toggling a parameter or animating a curve, delete the paragraph and build the interaction instead.
 - **Honest critical voice**: On Slides 09–11, treat even famous landmark papers like a peer paper in group meeting — call out both genuine cleverness and real exposed limitations (e.g., scaling walls, inductive bias gaps, evaluation blind spots).
+

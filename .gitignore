@@ -2,3 +2,10 @@
 *.log
 __pycache__/
 .pytest_cache/
+
+LLM_Narrative_Research_Knowledge_Base/
+# Unused earlier narrative draft modules (kept local only)
+data/narrative-kb.js
+js/narrative-main.js
+js/viz-narrative/
+styles/narrative-slides.css

@@ -67,3 +67,4 @@ const renderTabs = () => {
    - Key glass-heavy slides in Dark mode (`?theme=dark#slide-N`) — verify kicker readability and bottom-right dock icon/label contrast
    - Active magnifying loupe mid-glide (`?demoLoupe=0.38#slide-9`) — verify crisp alignment, zero double-letter ghosting, and balanced pill proportions.
 4. Keep local static preview server running and bump `?v=N` query params on `styles/*.css` and `js/main.js` whenever updating assets under a simple static HTTP server.
+

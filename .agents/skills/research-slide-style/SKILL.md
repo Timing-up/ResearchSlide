@@ -45,3 +45,4 @@ Create high-craft, 100% offline-ready HTML/CSS/JS academic presentations that fu
 4. **Verify Syntax, Visual Craft, and Both Themes**
    - Syntax-check every ES module with `node --check`.
    - Serve locally (`python3 -m http.server <port> --bind 127.0.0.1`) and visually inspect rendered screenshots across **Light mode, Dark mode, and mid-glide magnifying loupe (`?demoLoupe=0.38`)** to verify zero text overflow, zero badge collisions, crisp KaTeX formulas, high dark-mode dock/kicker contrast, and balanced spacing before delivery.
+

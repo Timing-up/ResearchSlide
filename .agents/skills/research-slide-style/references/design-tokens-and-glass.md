@@ -54,3 +54,4 @@ Implemented in `js/liquid-loupe.js` + `styles/deck.css` for all `.lg-seg` segmen
     zoom.style.transform = `translate3d(${(-x).toFixed(2)}px, 0, 0) scale(1.065)`;
     ```
 - **Fluid Motion Physics**: rAF exponential damping (`kPos`, `kWidth`, `kAlpha`), 80% direct cursor tracking + 20% soft tab-center magnetism, subtle velocity stretch (`<= 5.5%`), velocity-driven top dome glint (`--glint-x`), and tactile click press rebound (`pressBoost`). Idle loop stops cleanly at 0% CPU.
+

@@ -116,6 +116,10 @@ input:focus-visible {
   transform: translate3d(0, -48px, 0) scale(0.978);
 }
 
+.slide.is-hidden {
+  display: none !important;
+}
+
 .slide.is-active {
   opacity: 1;
   visibility: visible;
@@ -804,6 +808,14 @@ html.has-svg-refraction .nav-rail-capsule {
   color: #F4F2EC;
 }
 
+[data-theme="dark"] .dock-btn {
+  color: #F4F2EC;
+}
+
+[data-theme="dark"] .dock-btn[aria-pressed="true"] {
+  color: var(--signal);
+}
+
 .deck-dock::after {
   content: "";
   position: absolute;
@@ -1150,6 +1162,7 @@ html.has-svg-refraction .nav-rail-capsule {
     page-break-after: always;
     break-after: page;
   }
+  .slide.is-hidden { display: none !important; }
   .slide [data-reveal] { opacity: 1 !important; transform: none !important; }
   .folio::after { transform: scaleX(1) !important; }
 }

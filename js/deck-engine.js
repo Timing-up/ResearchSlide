@@ -30,7 +30,7 @@ export function syncLiquidSegments(root = document) {
 
 export class ResearchDeck {
   constructor({ slidesMeta = [], onSlideChange = null } = {}) {
-    this.slides = Array.from(document.querySelectorAll('.slide'));
+    this.slides = Array.from(document.querySelectorAll('.slide:not(.is-hidden)'));
     this.slidesMeta = slidesMeta;
     this.onSlideChange = onSlideChange;
     this.current = 0;
@@ -217,6 +217,19 @@ export class ResearchDeck {
     if (this.current > 0) this.goTo(this.current - 1);
   }
 
+  refreshSlides(nextMeta = null) {
+    document.querySelectorAll('.slide.is-hidden').forEach((el) => {
+      el.classList.remove('is-active', 'is-prev');
+      el.setAttribute('aria-hidden', 'true');
+    });
+    this.slides = Array.from(document.querySelectorAll('.slide:not(.is-hidden)'));
+    if (Array.isArray(nextMeta)) this.slidesMeta = nextMeta;
+    this.buildFloatingRail();
+    this.buildOverviewCards();
+    const clamped = Math.max(0, Math.min(this.slides.length - 1, this.current));
+    this.goTo(clamped, { immediate: true });
+  }
+
   updateNotes() {
     const meta = this.slidesMeta[this.current];
     if (!meta || !this.notesBody) return;
@@ -343,6 +356,7 @@ export class ResearchDeck {
     // Modern smooth mouse wheel / trackpad vertical slide navigation!
     window.addEventListener('wheel', (e) => {
       if (this.overviewOpen) return;
+      if (document.activeElement?.isContentEditable) return;
       if (e.target.closest?.('.notes-drawer')) return;
       const absY = Math.abs(e.deltaY);
       const absX = Math.abs(e.deltaX);
@@ -356,10 +370,16 @@ export class ResearchDeck {
 
     // Keyboard navigation (Primary Up/Down + Left/Right + Space)
     window.addEventListener('keydown', (e) => {
-      const tag = document.activeElement?.tagName;
-      const isInput = tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT';
+      const activeEl = document.activeElement;
+      const tag = activeEl?.tagName;
+      const isInput = tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || Boolean(activeEl?.isContentEditable);
 
       if (e.key === 'Escape') {
+        if (activeEl?.isContentEditable) {
+          activeEl.blur();
+          e.preventDefault();
+          return;
+        }
         if (this.overviewOpen) { this.toggleOverview(false); e.preventDefault(); return; }
         if (this.notesOpen) { this.toggleNotes(false); e.preventDefault(); return; }
         return;
