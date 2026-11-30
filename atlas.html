@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>大语言模型叙事研究地图 — 结构图与子页面交互版</title>
+  <script>
+    (function () {
+      var p = new URLSearchParams(location.search).get('theme');
+      var t = (p === 'dark' || p === 'light') ? p : localStorage.getItem('researchslide-theme');
+      if (t === 'dark' || t === 'light') document.documentElement.dataset.theme = t;
+    })();
+  </script>
+  <link rel="stylesheet" href="./styles/tokens.css?v=7" />
+  <link rel="stylesheet" href="./styles/atlas.css?v=1" />
+</head>
+<body>
+  <!-- 顶部悬浮面包屑导航与快速检索栏 -->
+  <header class="atlas-topbar">
+    <div class="atlas-topbar-inner">
+      <nav id="atlas-crumbs" class="atlas-crumbs" aria-label="页面路径导航"></nav>
+
+      <div class="atlas-tools">
+        <div class="atlas-search-wrap">
+          <svg class="atlas-search-icon" viewBox="0 0 20 20" aria-hidden="true">
+            <circle cx="9" cy="9" r="5.5" />
+            <path d="M13.5 13.5L17.5 17.5" stroke-linecap="round" />
+          </svg>
+          <input type="search" id="atlas-search" class="atlas-search-input"
+                 placeholder="搜索论文、会议或数据集..." autocomplete="off" aria-label="搜索论文、会议或数据集" />
+          <div id="search-dropdown" class="search-dropdown" role="listbox" aria-label="搜索结果"></div>
+        </div>
+
+        <button type="button" id="btn-atlas-theme" class="atlas-pill-btn" title="切换浅色或暗色主题 (T)" aria-label="切换主题">
+          <svg id="theme-icon" viewBox="0 0 18 18" aria-hidden="true">
+            <path d="M13.8 11.2A5.8 5.8 0 0 1 6.8 4.2a5.8 5.8 0 1 0 7 7z" />
+          </svg>
+        </button>
+
+        <a href="./index.html" class="atlas-pill-btn" title="切换到翻页演示版">
+          <svg viewBox="0 0 18 18" aria-hidden="true">
+            <rect x="2.5" y="3.5" width="13" height="10" rx="2" />
+            <path d="M6.5 15.5h5" />
+          </svg>
+          <span>翻页版</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- 主内容区（按当前路由动态渲染：总览结构图 / 主线子页面 / 理论基础 / 隐藏研究问题） -->
+  <main id="atlas-root" class="atlas-main" aria-live="polite"></main>
+
+  <!-- 右侧滑出式论文详情子视图（支持站内跨论文连续跳转与原文外链） -->
+  <div id="sheet-backdrop" class="sheet-backdrop" aria-hidden="true"></div>
+  <aside id="paper-sheet" class="paper-sheet" role="dialog" aria-modal="true" aria-hidden="true" aria-label="论文详情">
+    <div class="sheet-head">
+      <div id="sheet-crumb" style="font-size:13px; color:var(--ink-2); display:flex; align-items:center; gap:6px; flex-wrap:wrap;"></div>
+      <button type="button" id="btn-close-sheet" class="sheet-close" aria-label="关闭论文详情">✕</button>
+    </div>
+    <div id="sheet-body" class="sheet-body"></div>
+  </aside>
+
+  <script type="module" src="./js/atlas-app.js?v=1"></script>
+</body>
+</html>
